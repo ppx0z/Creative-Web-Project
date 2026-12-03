@@ -16,7 +16,7 @@
 
 ## Target Audience
 
-My target audience are creative people (e.g. d&d players, writers, artists)  who might not be able to draw or commission artist to create their characters. This application would allow them to bring their characters to life for free, without needing to use AI.
+My target audience are creative people (e.g. d&d players, writers, artists)  who might not be able to draw or commission artist to create their characters. This application would allow them to bring their characters to life for free, without needing to use AI generated art.
 
 # The proposed technology stack and application architecture
 
