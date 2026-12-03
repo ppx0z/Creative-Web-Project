@@ -2,6 +2,8 @@
 
 ## Purpose
 
+I am creating a engaging character creator tool so users are able to create characters and share it to other users. It's meant to help users bring their characters to life without having to draw/commission or use generative ai. There will be a name and backstory generator that will assist users on what they should name their characters. Once they've inputted the name, race, gender, and backstory for their character,  there will be a character designer tool, where users are able to select different art assets on how they what their characters to look. Users should be able to save their creations or post them to a shared environment where other users can view their creations. 
+ 
 ## Function
 
 - User login: in order for users to save and submit their characters
@@ -20,8 +22,15 @@ My target audience are creative people (e.g. d&d players, writers, artists)  who
 
 # The proposed technology stack and application architecture
 
+[write it tomorrow during lecture]
 
 # UI/UX design considerations
 
+ - to make the experience immersive, I wanted the character creation section to navigate horizontally instead of scrolling down. This might pose as an ui/ux issue, as this user's do not typically expect this but i wanted to add this to make the app journey. I will test it out to some users to once i've finished the prototype to see if they find
+ - fantasy/rpg aesthetic
+   
 
 # Experiments you have undertaken with techniques and API's
+- using gsap for animations/scrolltriger (horizontal scrolling)
+- created own name generator api using express and monngodb
+- (future) making the simple character designer tool
