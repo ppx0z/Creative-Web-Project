@@ -1,4 +1,4 @@
-import { PLANTSWAP_API_URL } from '$app/env/private';
+import { PLANTSWAP_API_URL } from '$env/static/private';
 
 //GETS a specific plant using its ID
 export async function getPlant(id){

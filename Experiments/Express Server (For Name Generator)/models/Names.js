@@ -6,8 +6,8 @@ import mongoose from 'mongoose';
 const nameSchema = new mongoose.Schema(
     {
         name: { type: String, required: true },
-        speciesType: { type: String, required: false, enum: ['human', 'elf', 'dwarf', 'dragonborn', 'halfling'] },
-        gender: { type: String, required: false, enum: ['male', 'female'] }
+        speciesType: { type: String, required: false, enum: ['Human', 'Elf', 'Dwarf', 'Dragonborn', 'Halfling'] },
+        gender: { type: String, required: false, enum: ['Male', 'Female'] }
     },
     {
         toJSON: { virtuals: true }

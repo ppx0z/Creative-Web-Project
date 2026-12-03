@@ -16,6 +16,13 @@ app.use((req, res, next) => {
     next();
 });
 
+
+// ----- UserLogin Data routes -------------------------------------------------------------
+//to be added in the future
+
+
+// ----- Name Generator API routes ---------------------------------------------------
+
 app.get('/api/names', async (req, res) => {
     try {
         const species = req.query.species;
@@ -30,7 +37,9 @@ app.get('/api/names', async (req, res) => {
     }
 });
 
-// --- Connect to MongoDB, then start listening --------------------------------
+
+
+// ----- Connect to MongoDB, then start listening ---------------------------------
 // The connection string (MONGODB_URI) comes from .env. The database name is
 // part of that string. The collection comes from the model's name (see
 // models/plant.js).
