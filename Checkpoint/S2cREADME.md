@@ -26,6 +26,11 @@ My target audience are creative people (e.g. d&d players, writers, artists)  who
 
 
 # UI/UX design considerations
+<img width="1704" height="518" alt="{4E16160E-4989-48DE-AF8D-92657C9DD5C7}" src="https://github.com/user-attachments/assets/3270cdd3-b952-4a5f-a985-bf84d631697e" />
+
+<img width="644" height="577" alt="{677BC0BA-4CC8-4CFA-AA96-58439A805501}" src="https://github.com/user-attachments/assets/f4aa4dcd-4fec-499d-92f5-2f19a337204c" />
+
+
 
  - to make the experience immersive, I wanted the character creation section to navigate horizontally instead of scrolling down. This might pose as an ui/ux issue, as this user's do not typically expect this but i wanted to add this to make the app journey. I will test it out to some users to once i've finished the prototype to see if they find
  - fantasy/rpg aesthetic
