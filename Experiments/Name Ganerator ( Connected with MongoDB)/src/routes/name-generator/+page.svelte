@@ -9,6 +9,7 @@
   let loading = $state(false);
 
   
+  
   async function generateNames() {
     loading = true;
     listError = '';
@@ -39,6 +40,13 @@
 
 <!-- Click Button To Generate Names -->
 <div class="input-container">
+<select id ="speciesType" bind:value={speciesType}>
+  <option value="">Select Species Type</option>
+  <option value="">All</option>
+  <option value="Human">Human</option>
+  <option value="Elf">Elf</option>
+  <option value="Dwarf">Dwarf</option>
+</select>
  <button class="generate-button" onclick={() => generateNames()}>
   {loading ? 'Generating...' : 'Generate Names'}
  </button>

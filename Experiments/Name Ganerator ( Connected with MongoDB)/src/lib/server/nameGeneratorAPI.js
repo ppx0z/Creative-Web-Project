@@ -5,7 +5,7 @@ export async function getNames(species) {
     
 const query = species ? `?species=${encodeURIComponent(species)}` : '';
 
-const response = await fetch(`${NAMEGENERATOR_API_URL}/api/names/${query}`);
+const response = await fetch(`${NAMEGENERATOR_API_URL}/api/names?${query}`);
 
 
     const names = await response.json();
