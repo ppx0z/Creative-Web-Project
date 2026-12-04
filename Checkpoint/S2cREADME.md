@@ -22,7 +22,8 @@ My target audience are creative people (e.g. d&d players, writers, artists)  who
 
 # The proposed technology stack and application architecture
 
-<img width="955" height="366" alt="{05DEFC34-9B1C-4421-A45E-8CEE75DD3FC9}" src="https://github.com/user-attachments/assets/65e7296c-2326-499d-bd00-c981e12830b1" />
+<img width="1308" height="427" alt="{0872F35F-5F6D-42E1-B721-EB00532C5790}" src="https://github.com/user-attachments/assets/5660b3fe-ed1b-4c96-a938-f1e5f829979f" />
+
 
 
 # UI/UX design considerations
