@@ -1,8 +1,10 @@
 
 import 'dotenv/config'; // reads the .env file into process.env
 import express from 'express';
-import mongoose from 'mongoose';
+import nameDB from './config/nameDB.js';
+import characterDB from './config/characterDB.js';
 import * as nameData from './lib/nameData.js';
+import User from './models/User.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -40,13 +42,13 @@ app.get('/api/names', async (req, res) => {
 
 
 // ----- Connect to MongoDB, then start listening ---------------------------------
-// The connection string (MONGODB_URI) comes from .env. The database name is
-// part of that string. The collection comes from the model's name (see
-// models/plant.js).
 async function start() {
     try {
-        // await means: pause here until Atlas answers, then carry on.
-        await mongoose.connect(process.env.MONGODB_URI);
+
+        await nameDB.asPromise(); // Wait for the connection name generator database to be established
+        await characterDB.asPromise(); // Wait for the connection character creation database to be established
+        await User.createCollection(); // Ensure the User collection is created in the characterDB
+        console.log('Connected to CharacterDB');
         console.log('Connected to MongoDB');
     } catch (err) {
         console.error('Could not connect to MongoDB. Check MONGODB_URI in .env:', err.message);
@@ -55,6 +57,7 @@ async function start() {
 
     app.listen(PORT, () => {
         console.log(` Name Generator API listening on http://localhost:${PORT}`);
+         console.log(` CharacterDB API listening on http://localhost:${PORT}`);
     });
 }
 

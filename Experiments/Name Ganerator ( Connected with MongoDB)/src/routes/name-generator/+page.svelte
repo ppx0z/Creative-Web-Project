@@ -1,4 +1,5 @@
 <script>
+ 
   let { data } = $props();
 
 
@@ -39,6 +40,16 @@
 
 <!-- Click Button To Generate Names -->
 <div class="input-container">
+
+   <label for="speciesType">Species Type:</label>
+   <select id="speciesType" bind:value={speciesType}>
+     <option value="" disabled>Select a species</option>
+     <option value="">All</option>
+     <option value="Human">Human</option>
+     <option value="Elf">Elf</option>
+     <option value="Dwarf">Dwarf</option>
+     <option value="Dragonborn">Dragonborn</option>
+   </select>
  <button class="generate-button" onclick={() => generateNames()}>
   {loading ? 'Generating...' : 'Generate Names'}
  </button>
