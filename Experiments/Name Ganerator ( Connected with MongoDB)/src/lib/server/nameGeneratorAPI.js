@@ -1,6 +1,7 @@
+// where sveltekit and express communicate with each other.
 import { NAMEGENERATOR_API_URL } from '$app/env/private';
 
-//GETS a specific name using specific Species Type
+//gives back a list of names from the Name Generator Express backend using a specific Species Type
 export async function getNames(species) { 
     
 const query = species ? `?species=${encodeURIComponent(species)}` : '';

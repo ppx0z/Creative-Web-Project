@@ -9,4 +9,14 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-{@render children()}
+<nav>
+	<a href="/">Home</a>
+	<a href="/name-generator">Name Generator</a>
+	<a href="/register">Register</a>
+	<a href="/login">Login</a>
+</nav>
+
+<main>
+	{@render children()}
+</main>
+
