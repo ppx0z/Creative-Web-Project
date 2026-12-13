@@ -39,5 +39,19 @@ export async function callUser(method, path, body, token) {
         throw error;
 
     }
-   
 } 
+
+//sends user's character data onto CharacterDB Express backend
+export async function createChar(data){
+    const res = await fetch(`${CHARACTER_DB_URI}/api/characters`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+		body: JSON.stringify(data)
+    });
+
+    if (!res.ok) {
+        throw new Error(`UserAPI responded with ${res.status}`);
+    }
+
+    return res.json();
+}

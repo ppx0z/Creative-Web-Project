@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import { getNames } from '#lib/server/nameGeneratorAPI.js';
 
+
 export async function GET({ url }) {
     const species = url.searchParams.get('species');
 

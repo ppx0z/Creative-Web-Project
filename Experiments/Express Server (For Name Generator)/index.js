@@ -72,6 +72,27 @@ app.post('/login', async (req, res) => {
 
 });
 
+// ----- Character API routes ---------------------------------------------------
+app.post('api/characters', async (req, res) =>{
+  try {
+      if (!req.body) {
+        return rest.status(400).json({ error: 'name, species, gender, backstory are all required' });
+    }
+
+    const { name, speciesType, gender, backstory} = req.body;
+
+    if (!name || !speciesType || !gender || !backstory) {
+        return res.status(400).json({ error: 'name, species, gender, backstory are all required' });
+    }
+
+        const newChar = await characterData.create({name, speciesType, gender, backstory}); 
+
+        res.status(201).json(newChar); 
+  } catch (err) {
+    console.error('Failed to create character', err.message);
+    res.status(500).json({ error: 'Could not create character'});
+  }
+});
 
 // ----- Name Generator API routes ---------------------------------------------------
 
