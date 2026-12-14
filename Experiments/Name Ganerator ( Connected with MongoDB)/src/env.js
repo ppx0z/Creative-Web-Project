@@ -13,5 +13,7 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
 export const variables = defineEnvVars({
-	NAMEGENERATOR_API_URL: {}
+	NAMEGENERATOR_API_URL: {},
+
+	CHARACTER_DB_URI: {}
 });
