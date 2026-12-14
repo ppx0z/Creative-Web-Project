@@ -1,6 +1,7 @@
 <script>
     import { onMount } from "svelte";
     import { renderCharacter } from "#lib/character/renderCharacter.js";
+    import { characterOptions } from "#lib/character/assets.js";
 
     let canvas;
     let ctx;
@@ -24,8 +25,10 @@
         }
     });
 
-    function changeOption (category, index) {
-        character[category] = index;
+    function changeOption (category, direction) {
+       const options = characterOptions[category];
+       const index = (character[category] + direction + options.length) % options.length;
+       character[category] = index;
     }
 </script>
 
@@ -36,19 +39,41 @@ height="600"
 >
 </canvas>
 
-<button onclick={() => changeOption('body', 1)}>
-Change Body 
+
+<p> Body</p>
+<button onclick={() => changeOption('body', -1)}>
+ ←
 </button>   
 
-<button onclick={() => changeOption('hair', 1)}>
-Change Hair 
+
+<button onclick={() => changeOption('body', +1)}>
+ →
 </button>   
 
-<button onclick={() => changeOption('ears', 1)}>
-Change Ears
-</button>
+<p> Hair</p>
+<button onclick={() => changeOption('hair', -1)}>
+ ←
+</button>   
 
-<button onclick={() => changeOption('eyes', 1)}>
-Change Eyes 
-</button>
+<button onclick={() => changeOption('hair', +1)}>
+ →
+</button>  
+
+<p>Ears</p>
+<button onclick={() => changeOption('ears', -1)}>
+ ←
+</button>   
+
+<button onclick={() => changeOption('ears', +1)}>
+ →
+</button>  
+
+<p>Eyes</p>
+<button onclick={() => changeOption('eyes', -1)}>
+ ←
+</button>   
+
+<button onclick={() => changeOption('eyes', +1)}>
+ →
+</button> 
 

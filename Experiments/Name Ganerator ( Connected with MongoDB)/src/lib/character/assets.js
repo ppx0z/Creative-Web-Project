@@ -1,3 +1,4 @@
+//this js file stores the character asset options and layer order of how the assets are loaded to one another
 export const characterOptions = {
     body: [
         '/character-assets/body/body_base_default.png',
@@ -28,3 +29,4 @@ export const layerOrder = [
     'hair',
     'ears'
 ];
+
