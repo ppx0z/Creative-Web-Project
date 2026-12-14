@@ -5,7 +5,9 @@ import nameDB from './config/nameDB.js';
 import characterDB from './config/characterDB.js';
 import * as nameData from './lib/nameData.js';
 import User from './models/User.js';
+import Character from './models/Character.js';
 import { createUser, findUserByCredentials, startSession } from './lib/userData.js';
+import { userFromToken } from './lib/auth.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -19,6 +21,26 @@ app.use((req, res, next) => {
     next();
 });
 
+//this function checks whether a user is logged in before they can create or view characters.
+const authenticateToken = async (req, res, next) => {
+    try {
+        const user = await userFromToken(req);
+
+        if (!user) {
+            return res.status(401).json({
+                error: 'Authentication required'
+            });
+        }
+
+        req.user = user;
+        next();
+    } catch (err) {
+        console.error (err);
+        res.status(500).json({
+            error: 'Authentication failed'
+        });
+    }
+}
 
 // ----- UserLogin Data routes -------------------------------------------------------------
 
@@ -73,10 +95,11 @@ app.post('/login', async (req, res) => {
 });
 
 // ----- Character API routes ---------------------------------------------------
-app.post('api/characters', async (req, res) =>{
+//POST - create a character linked to logged in user
+app.post('/api/characters', authenticateToken, async (req, res) =>{
   try {
       if (!req.body) {
-        return rest.status(400).json({ error: 'name, species, gender, backstory are all required' });
+        return res.status(400).json({ error: 'name, species, gender, backstory are all required' });
     }
 
     const { name, speciesType, gender, backstory} = req.body;
@@ -85,7 +108,7 @@ app.post('api/characters', async (req, res) =>{
         return res.status(400).json({ error: 'name, species, gender, backstory are all required' });
     }
 
-        const newChar = await characterData.create({name, speciesType, gender, backstory}); 
+        const newChar = await Character.create({name, speciesType, gender, backstory, userId: req.user._id}); 
 
         res.status(201).json(newChar); 
   } catch (err) {
@@ -93,6 +116,23 @@ app.post('api/characters', async (req, res) =>{
     res.status(500).json({ error: 'Could not create character'});
   }
 });
+
+//GET - retrieve characters from linked to logged in user
+app.get('/api/characters', authenticateToken, async (req, res) => {
+    try {
+        const characters = await Character.find ({
+            userId: req.user._id
+        });
+
+        res.json(characters);
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            error: 'Could not retrieve characters'
+        })
+    }
+})
 
 // ----- Name Generator API routes ---------------------------------------------------
 
@@ -119,7 +159,6 @@ async function start() {
 
         await nameDB.asPromise(); // Wait for the connection name generator database to be established
         await characterDB.asPromise(); // Wait for the connection character creation database to be established
-        await User.createCollection(); // Ensure the User collection is created in the characterDB
         console.log('Connected to CharacterDB');
         console.log('Connected to MongoDB');
     } catch (err) {
